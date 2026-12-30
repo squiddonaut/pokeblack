@@ -8,7 +8,9 @@ Clone this repository to your local device. Every step below is performed in the
 
 ## 1. Install the TWL-SDK
 
-This is proprietary and cannot be distributed here. Join the Pokeblack Discord and download from `#resources`. The zip is labeled `TwlSDK-5_3-1-20090824.zip`, which is TWL-SDK 5.3 patch 1. Extract the contents of the .zip folder into lib/NitroSDK/TwlSDK. **Make sure that the file hierarchy is exactly as listed below, or the build will fail!
+This is proprietary and cannot be distributed here. Join the Pokeblack Discord and download from `#twlsdk`. The zip is labeled `TwlSDK-5_3-1-20090824.zip`, which is TWL-SDK 5.3 patch 1. Extract the contents of the .zip folder into lib/NitroSDK/TwlSDK. 
+
+Make sure that the file hierarchy is exactly as listed below, or the build will fail!
 
 The build reads four files out of it, all of which the archive contains:
 
