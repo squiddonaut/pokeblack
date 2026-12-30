@@ -8,14 +8,7 @@ Clone this repository to your local device. Every step below is performed in the
 
 ## 1. Install the TWL-SDK
 
-This is proprietary and cannot be distributed here. Join the Pokeblack Discord and download from `#resources`. The verified drop is `TwlSDK-5_3-1-20090824.zip`, which is TWL-SDK 5.3 patch 1. The archive nests the SDK one level deep, so strip the wrapper directory:
-
-```bash
-mkdir -p lib/NitroSDK
-unzip -q ~/Downloads/TwlSDK-5_3-1-20090824.zip -d lib/NitroSDK
-mv lib/NitroSDK/TwlSDK-5_3-1-20090824/TwlSDK lib/NitroSDK/TwlSDK
-rmdir lib/NitroSDK/TwlSDK-5_3-1-20090824
-```
+This is proprietary and cannot be distributed here. Join the Pokeblack Discord and download from `#resources`. The zip is labeled `TwlSDK-5_3-1-20090824.zip`, which is TWL-SDK 5.3 patch 1. Extract the contents of the .zip folder into lib/NitroSDK/TwlSDK. **Make sure that the file hierarchy is exactly as listed below, or the build will fail!
 
 The build reads four files out of it, all of which the archive contains:
 
@@ -28,9 +21,7 @@ lib/NitroSDK/TwlSDK/
     └── makerom.TWL.exe
 ```
 
-The SDK also ships a `libsyscall.a`. Ignore it, because we assemble our own from `lib/syscall/asm/_secure_IRBO.s`, since the secure area is real data here and has to come back byte for byte.
-
-Ours defines `SVC_WaitIntr` and `SVC_WaitVBlankIntr` strong, where the SDK has them weak so a title can override them. Nothing overrides them today, but theoretically if you decompile something that should, mark them weak in `_secure_IRBO.s` first or you'll get a duplicate symbol instead of an override.
+Ours defines `SVC_WaitIntr` and `SVC_WaitVBlankIntr` strong, where the SDK has them weak so a title can override them. Nothing overrides them now, but theoretically if you decompile something that should, mark them weak in `_secure_IRBO.s` first or you'll get a duplicate symbol instead of an override.
 
 ## 2. Dependencies
 
@@ -154,5 +145,5 @@ Once the build matches, see [CONTRIBUTING.md](CONTRIBUTING.md) for how to split 
 
 ## Platform notes
 
-`platform.mk` is yoinked verbatim from other DS pret repositories. Under WSL1 it runs the `.exe` files directly instead of through Wine and converts paths with `wslpath`; under WSL2 it uses Wine as on any other Linux.
+`platform.mk` is standardized from other DS pret repositories. Under WSL1 it runs the `.exe` files directly instead of through Wine and converts paths with `wslpath`; under WSL2 it uses Wine as on any other Linux.
 
