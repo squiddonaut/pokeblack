@@ -5,7 +5,7 @@
 Discord: https://discord.gg/x9YSZECNVV
 
 
-This is a decompilation of Pokémon Black (NDS).
+This is a decompilation of Pokémon Black (NDS). This project is **not** AI-directed or generated.
 
 It builds the following ROM:
 
